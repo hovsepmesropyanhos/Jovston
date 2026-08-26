@@ -1,0 +1,20 @@
+{
+  "rules": {
+    "users": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['name','lower','online','lastSeen']) && newData.child('name').isString() && newData.child('lower').isString()"
+      }
+    },
+    "chats": {
+      "$chatId": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        "$messageId": {
+          ".validate": "newData.hasChildren(['from','to','text','ts','read']) && newData.child('from').isString() && newData.child('to').isString() && newData.child('text').isString() && newData.child('ts').isNumber() && newData.child('read').isBoolean()"
+        }
+      }
+    }
+  }
+}
